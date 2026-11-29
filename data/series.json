@@ -3,272 +3,264 @@
   "latestChapter": 1200,
   "latestChapterUrl": "https://www.viz.com/shonenjump/chapters/one-piece",
   "latestSource": "VIZ Shonen Jump",
-  "arcSource": "onepiece.media manga catalogue (fan-maintained; cites One Piece Wiki and Wikipedia)",
-  "updatedAt": "2026-11-29T21:41:24.525Z",
+  "arcSource": "onepiece.media manga catalogue (fan-maintained; it cites One Piece Wiki and Wikipedia)",
+  "updatedAt": "2026-11-29T21:42:32+00:00",
   "arcs": [
     {
-      "saga": "East Blue Saga",
+      "saga": "East Blue",
       "name": "Romance Dawn",
       "start": 1,
-      "end": 7,
+      "end": 8,
       "volumeStart": 1,
       "volumeEnd": 1
     },
     {
-      "saga": "East Blue Saga",
+      "saga": "East Blue",
       "name": "Orange Town",
-      "start": 8,
-      "end": 21,
-      "volumeStart": 1,
-      "volumeEnd": 3
+      "start": 9,
+      "end": 17,
+      "volumeStart": 2,
+      "volumeEnd": 2
     },
     {
-      "saga": "East Blue Saga",
+      "saga": "East Blue",
       "name": "Syrup Village",
-      "start": 22,
-      "end": 41,
+      "start": 18,
+      "end": 26,
       "volumeStart": 3,
       "volumeEnd": 5
     },
     {
-      "saga": "East Blue Saga",
+      "saga": "East Blue",
       "name": "Baratie",
-      "start": 42,
-      "end": 68,
-      "volumeStart": 5,
+      "start": 45,
+      "end": 53,
+      "volumeStart": 6,
       "volumeEnd": 8
     },
     {
-      "saga": "East Blue Saga",
+      "saga": "East Blue",
       "name": "Arlong Park",
-      "start": 69,
-      "end": 95,
-      "volumeStart": 8,
+      "start": 72,
+      "end": 81,
+      "volumeStart": 9,
       "volumeEnd": 11
     },
     {
-      "saga": "East Blue Saga",
-      "name": "Loguetown",
-      "start": 96,
-      "end": 100,
-      "volumeStart": 11,
-      "volumeEnd": 12
-    },
-    {
-      "saga": "Arabasta Saga",
+      "saga": "Alabasta",
       "name": "Reverse Mountain",
-      "start": 101,
-      "end": 105,
+      "start": 100,
+      "end": 108,
       "volumeStart": 12,
       "volumeEnd": 12
     },
     {
-      "saga": "Arabasta Saga",
+      "saga": "Alabasta",
       "name": "Whisky Peak",
-      "start": 106,
-      "end": 114,
-      "volumeStart": 12,
+      "start": 109,
+      "end": 117,
+      "volumeStart": 13,
       "volumeEnd": 13
     },
     {
-      "saga": "Arabasta Saga",
+      "saga": "Alabasta",
       "name": "Little Garden",
-      "start": 115,
-      "end": 129,
-      "volumeStart": 13,
-      "volumeEnd": 15
+      "start": 118,
+      "end": 126,
+      "volumeStart": 14,
+      "volumeEnd": 14
     },
     {
-      "saga": "Arabasta Saga",
+      "saga": "Alabasta",
       "name": "Drum Island",
-      "start": 130,
-      "end": 154,
+      "start": 127,
+      "end": 136,
       "volumeStart": 15,
       "volumeEnd": 17
     },
     {
-      "saga": "Arabasta Saga",
+      "saga": "Alabasta",
       "name": "Arabasta",
-      "start": 155,
-      "end": 217,
-      "volumeStart": 17,
-      "volumeEnd": 24
+      "start": 156,
+      "end": 166,
+      "volumeStart": 18,
+      "volumeEnd": 23
     },
     {
-      "saga": "Sky Island Saga",
+      "saga": "Sky Island",
       "name": "Jaya",
-      "start": 218,
-      "end": 236,
+      "start": 217,
+      "end": 226,
       "volumeStart": 24,
       "volumeEnd": 25
     },
     {
-      "saga": "Sky Island Saga",
+      "saga": "Sky Island",
       "name": "Skypiea",
       "start": 237,
-      "end": 302,
+      "end": 246,
       "volumeStart": 26,
       "volumeEnd": 32
     },
     {
-      "saga": "Water 7 Saga",
+      "saga": "Water 7",
       "name": "Long Ring Long Land",
-      "start": 303,
-      "end": 321,
-      "volumeStart": 32,
-      "volumeEnd": 34
+      "start": 306,
+      "end": 316,
+      "volumeStart": 33,
+      "volumeEnd": 33
     },
     {
-      "saga": "Water 7 Saga",
+      "saga": "Water 7",
       "name": "Water 7",
-      "start": 322,
-      "end": 374,
+      "start": 317,
+      "end": 327,
       "volumeStart": 34,
       "volumeEnd": 39
     },
     {
-      "saga": "Water 7 Saga",
+      "saga": "Water 7",
       "name": "Enies Lobby",
-      "start": 375,
-      "end": 430,
-      "volumeStart": 39,
+      "start": 378,
+      "end": 388,
+      "volumeStart": 40,
       "volumeEnd": 44
     },
     {
-      "saga": "Water 7 Saga",
+      "saga": "Water 7",
       "name": "Post-Enies Lobby",
       "start": 431,
-      "end": 441,
+      "end": 440,
       "volumeStart": 45,
-      "volumeEnd": 46
+      "volumeEnd": 45
     },
     {
-      "saga": "Thriller Bark Saga",
+      "saga": "Thriller Bark",
       "name": "Thriller Bark",
-      "start": 442,
-      "end": 489,
+      "start": 441,
+      "end": 449,
       "volumeStart": 46,
       "volumeEnd": 50
     },
     {
-      "saga": "Summit War Saga",
+      "saga": "Summit War",
       "name": "Sabaody Archipelago",
-      "start": 490,
-      "end": 513,
-      "volumeStart": 50,
+      "start": 492,
+      "end": 502,
+      "volumeStart": 51,
+      "volumeEnd": 52
+    },
+    {
+      "saga": "Summit War",
+      "name": "Amazon Lily",
+      "start": 513,
+      "end": 522,
+      "volumeStart": 53,
       "volumeEnd": 53
     },
     {
-      "saga": "Summit War Saga",
-      "name": "Amazon Lily",
-      "start": 514,
-      "end": 524,
-      "volumeStart": 53,
-      "volumeEnd": 54
-    },
-    {
-      "saga": "Summit War Saga",
+      "saga": "Summit War",
       "name": "Impel Down",
-      "start": 525,
-      "end": 549,
+      "start": 523,
+      "end": 532,
       "volumeStart": 54,
       "volumeEnd": 56
     },
     {
-      "saga": "Summit War Saga",
+      "saga": "Summit War",
       "name": "Marineford",
-      "start": 550,
-      "end": 580,
-      "volumeStart": 56,
+      "start": 552,
+      "end": 562,
+      "volumeStart": 57,
       "volumeEnd": 59
     },
     {
-      "saga": "Summit War Saga",
+      "saga": "Summit War",
       "name": "Post-War",
-      "start": 581,
-      "end": 597,
-      "volumeStart": 59,
-      "volumeEnd": 61
+      "start": 585,
+      "end": 594,
+      "volumeStart": 60,
+      "volumeEnd": 60
     },
     {
-      "saga": "Fish-Man Island Saga",
+      "saga": "Fish-Man Island",
       "name": "Return to Sabaody",
-      "start": 598,
-      "end": 602,
+      "start": 595,
+      "end": 603,
       "volumeStart": 61,
       "volumeEnd": 61
     },
     {
-      "saga": "Fish-Man Island Saga",
+      "saga": "Fish-Man Island",
       "name": "Fish-Man Island",
-      "start": 603,
-      "end": 653,
-      "volumeStart": 61,
+      "start": 604,
+      "end": 614,
+      "volumeStart": 62,
       "volumeEnd": 66
     },
     {
-      "saga": "Dressrosa Saga",
+      "saga": "Dressrosa",
       "name": "Punk Hazard",
-      "start": 654,
-      "end": 699,
-      "volumeStart": 66,
+      "start": 657,
+      "end": 667,
+      "volumeStart": 67,
       "volumeEnd": 70
     },
     {
-      "saga": "Dressrosa Saga",
+      "saga": "Dressrosa",
       "name": "Dressrosa",
-      "start": 700,
-      "end": 801,
-      "volumeStart": 70,
+      "start": 701,
+      "end": 711,
+      "volumeStart": 71,
       "volumeEnd": 80
     },
     {
-      "saga": "Four Emperors Saga",
+      "saga": "The Four Emperors",
       "name": "Zou",
-      "start": 802,
-      "end": 824,
-      "volumeStart": 80,
+      "start": 807,
+      "end": 816,
+      "volumeStart": 81,
       "volumeEnd": 82
     },
     {
-      "saga": "Four Emperors Saga",
+      "saga": "The Four Emperors",
       "name": "Whole Cake Island",
-      "start": 825,
-      "end": 902,
-      "volumeStart": 82,
-      "volumeEnd": 90
+      "start": 828,
+      "end": 838,
+      "volumeStart": 83,
+      "volumeEnd": 89
     },
     {
-      "saga": "Four Emperors Saga",
+      "saga": "The Four Emperors",
       "name": "Levely",
-      "start": 903,
-      "end": 908,
+      "start": 901,
+      "end": 910,
       "volumeStart": 90,
       "volumeEnd": 90
     },
     {
-      "saga": "Four Emperors Saga",
+      "saga": "The Four Emperors",
       "name": "Wano Country",
-      "start": 909,
-      "end": 1057,
-      "volumeStart": 90,
-      "volumeEnd": 105
+      "start": 911,
+      "end": 921,
+      "volumeStart": 91,
+      "volumeEnd": 104
     },
     {
-      "saga": "Final Saga",
+      "saga": "Final saga",
       "name": "Egghead",
-      "start": 1058,
-      "end": 1125,
+      "start": 1056,
+      "end": 1065,
       "volumeStart": 105,
-      "volumeEnd": 111
+      "volumeEnd": 106
     },
     {
-      "saga": "Final Saga",
+      "saga": "Final saga",
       "name": "Elbaph",
-      "start": 1126,
-      "end": null,
-      "volumeStart": 111,
-      "volumeEnd": 116
+      "start": 1077,
+      "end": 1088,
+      "volumeStart": 107,
+      "volumeEnd": 115
     }
   ]
 }
