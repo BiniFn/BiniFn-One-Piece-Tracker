@@ -2,8 +2,8 @@ name: Auto-update One Piece manga data
 
 on:
   schedule:
-    # Check four times a day, including Sunday release windows.
-    - cron: "17 */6 * * *"
+    # Check the official English chapter list every 15 minutes.
+    - cron: "*/15 * * * *"
   workflow_dispatch:
   push:
     branches: ["main"]
