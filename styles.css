@@ -239,3 +239,10 @@ input::placeholder { color: #65736e; }
   .token-row { flex-direction: column; }
   .token-row .primary-button { width: 100%; }
 }
+
+/* Arc catalogue menu */
+.arc-menu-button { width: 40px; height: 40px; display: inline-flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px; border: 1px solid var(--line); border-radius: 4px; background: rgba(233,184,94,.035); text-decoration: none; transition: .2s ease; }
+.arc-menu-button:hover { border-color: var(--gold); background: rgba(233,184,94,.1); }
+.arc-menu-button span { display:block; width:17px; height:1.5px; background:var(--gold-soft); transition: transform .2s; }
+.arc-menu-button:hover span:nth-child(1) { transform: translateY(2px); }
+.arc-menu-button:hover span:nth-child(3) { transform: translateY(-2px); }
