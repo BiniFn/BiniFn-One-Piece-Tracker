@@ -7,9 +7,9 @@
   <meta name="description" content="See Bini's One Piece chapter, arc, and status.">
   <title>Bini's One Piece Tracker</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23e9b85e'/%3E%3Cpath d='M24 57h52L68 35H32z' fill='%23101719'/%3E%3Cpath d='M50 14v38M50 22l-24 24h48z' fill='%23101719'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=20261129-auto-manga-sync">
-  <script src="config.js?v=20261129-auto-manga-sync" defer></script>
-  <script src="app.js?v=20261129-auto-manga-sync-v2" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261129-release-dashboard">
+  <script src="config.js?v=20261129-release-dashboard" defer></script>
+  <script src="app.js?v=20261129-release-dashboard-v2" defer></script>
 </head>
 <body>
   <div class="ambient ambient-one" aria-hidden="true"></div>
@@ -75,16 +75,35 @@
       </div>
     </section>
 
-    <section class="below-grid">
+    <section class="below-grid" aria-label="Reading and release tools">
       <article class="info-card next-card">
         <div class="micro-label">YOUR NEXT CHAPTER</div>
         <div class="next-chapter"><span>CH.</span><b id="nextChapter">325</b></div>
-        <p>Your reading progress only.</p>
+        <p>Your personal reading progress.</p>
       </article>
+
       <article class="info-card latest-card">
-        <div class="micro-label">LATEST RELEASE</div>
+        <div class="release-card-heading">
+          <div class="micro-label">OFFICIAL SHONEN JUMP</div>
+          <span class="release-badge" id="releaseBadge">SYNCING</span>
+        </div>
         <div class="next-chapter"><span>CH.</span><b id="latestChapter">—</b></div>
-        <p id="latestChecked">Loading automatic manga feed…</p>
+        <a class="release-link" id="latestReadLink" href="https://www.viz.com/shonenjump/chapters/one-piece" target="_blank" rel="noopener noreferrer">OPEN ON VIZ ↗</a>
+        <p id="latestChecked">Checking official release list…</p>
+        <div class="release-tools">
+          <button class="mini-action-button" id="refreshMangaButton" type="button">CHECK NOW</button>
+          <button class="mini-action-button notify-button" id="notifyButton" type="button">ENABLE ALERTS</button>
+        </div>
+        <p class="alert-note">Release alerts work while this page is open.</p>
+      </article>
+
+      <article class="info-card catchup-card">
+        <div class="micro-label">PROGRESS TO LATEST</div>
+        <div class="catchup-number" id="chaptersBehind">—</div>
+        <p id="catchupProgressText">Waiting for release data…</p>
+        <div class="catchup-progress-track" role="progressbar" aria-label="Reading progress to latest chapter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="catchupProgressTrack">
+          <div class="catchup-progress-fill" id="catchupProgressFill"></div>
+        </div>
       </article>
     </section>
 
