@@ -91,6 +91,7 @@ class ArcCatalogParser(HTMLParser):
         self.current_saga = "One Piece"
         self.current_arc: dict | None = None
         self.arcs: list[dict] = []
+        self.between_parts: list[str] = []
         self.ignore_depth = 0
 
     @staticmethod
@@ -123,37 +124,54 @@ class ArcCatalogParser(HTMLParser):
 
         if tag == "h2" and heading:
             self.current_saga = heading
+            self.between_parts = []
         elif tag == "h3" and heading:
+            # The catalogue prints the arc chapter range immediately BEFORE its h3
+            # title, then the volume range immediately AFTER it.
+            preceding_text = self.clean(" ".join(self.between_parts))
+            chapter_matches = list(CHAPTER_RANGE_RE.finditer(preceding_text))
+            chapter_match = chapter_matches[-1] if chapter_matches else None
             self.current_arc = {
                 "name": heading,
                 "saga": self.current_saga,
+                "start": int(chapter_match.group(1)) if chapter_match else None,
+                "end": (
+                    None
+                    if chapter_match and (
+                        chapter_match.group(2).lower() == "present"
+                        or chapter_match.group(2) == "+"
+                        or int(chapter_match.group(2)) >= 9999
+                    )
+                    else (int(chapter_match.group(2)) if chapter_match else None)
+                ),
                 "body": [],
             }
+            self.between_parts = []
 
     def handle_data(self, data: str) -> None:
         if self.ignore_depth:
             return
         if self.heading_tag:
             self.heading_parts.append(data)
-        elif self.current_arc is not None:
-            self.current_arc["body"].append(data)
+        else:
+            self.between_parts.append(data)
+            if self.current_arc is not None:
+                self.current_arc["body"].append(data)
 
     def finish_arc(self) -> None:
         if not self.current_arc:
             return
 
         body = self.clean(" ".join(self.current_arc["body"]))
-        chapter_match = CHAPTER_RANGE_RE.search(body)
         volume_match = VOLUME_RANGE_RE.search(body)
+        start = self.current_arc["start"]
+        end = self.current_arc["end"]
 
-        if chapter_match and volume_match:
-            start = int(chapter_match.group(1))
-            end_text = chapter_match.group(2)
-            end = None if end_text.lower() == "present" or end_text == "+" or int(end_text) >= 9999 else int(end_text)
+        if start and volume_match:
             volume_start = int(volume_match.group(1))
             volume_end = int(volume_match.group(2))
 
-            if start > 0 and volume_start > 0 and (end is None or end >= start) and volume_end >= volume_start:
+            if volume_start > 0 and volume_end >= volume_start and (end is None or end >= start):
                 self.arcs.append({
                     "saga": self.current_arc["saga"],
                     "name": self.current_arc["name"],
@@ -181,8 +199,8 @@ def get_arc_catalog(html: str) -> list[dict]:
             raise RuntimeError("Arc catalogue contains duplicate or unordered chapter ranges.")
         if index and arcs[index - 1]["end"] is None:
             raise RuntimeError("An open-ended arc appeared before the final arc.")
-        if index and arcs[index - 1]["end"] is not None and arc["start"] <= arcs[index - 1]["end"]:
-            raise RuntimeError("Arc catalogue contains overlapping chapter ranges.")
+        if index and arcs[index - 1]["end"] is not None and arc["start"] != arcs[index - 1]["end"] + 1:
+            raise RuntimeError("Arc catalogue has a gap or overlap; keeping the previous data.")
     return arcs
 
 
