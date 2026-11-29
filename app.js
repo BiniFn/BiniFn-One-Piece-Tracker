@@ -47,10 +47,34 @@
     { saga: "Final Saga", name: "Elbaph", start: 1126, end: null }
   ];
 
+  // First chapter included in each collected Japanese volume (Volumes 1–116).
+  // The current arc may continue beyond the latest collected volume.
+  const VOLUME_START_CHAPTERS = [
+    1, 9, 18, 27, 36, 45, 54, 63, 72, 82, 91, 100, 109, 118, 127,
+    137, 146, 156, 167, 177, 187, 196, 206, 217, 227, 237, 247, 256,
+    265, 276, 286, 296, 306, 317, 328, 337, 347, 358, 368, 378, 389,
+    400, 410, 420, 431, 441, 450, 460, 471, 482, 492, 503, 513, 523,
+    533, 542, 552, 563, 574, 585, 595, 604, 615, 627, 637, 647, 657,
+    668, 679, 691, 701, 712, 722, 732, 743, 753, 764, 776, 786, 796,
+    807, 817, 828, 839, 849, 859, 870, 880, 890, 901, 911, 922, 932,
+    943, 954, 965, 975, 985, 995, 1005, 1016, 1026, 1036, 1047, 1056,
+    1066, 1077, 1089, 1101, 1111, 1122, 1134, 1145, 1156, 1167, 1180
+  ];
+
+  function volumeForChapter(chapter) {
+    let volume = 1;
+    for (let i = 0; i < VOLUME_START_CHAPTERS.length; i += 1) {
+      if (chapter < VOLUME_START_CHAPTERS[i]) break;
+      volume = i + 1;
+    }
+    return volume;
+  }
+
   const $ = (id) => document.getElementById(id);
   const elements = {
     chapterNumber: $("chapterNumber"), arcName: $("arcName"), sagaName: $("sagaName"),
-    arcRange: $("arcRange"), arcProgressFill: $("arcProgressFill"), arcProgressText: $("arcProgressText"),
+    arcRange: $("arcRange"), arcVolumes: $("arcVolumes"), nextArcName: $("nextArcName"),
+    arcProgressFill: $("arcProgressFill"), arcProgressText: $("arcProgressText"),
     currentStatus: $("currentStatus"), lastUpdated: $("lastUpdated"), nextChapter: $("nextChapter"),
     syncState: $("syncState"), syncText: $("syncText"), openAdmin: $("openAdmin"), closeAdmin: $("closeAdmin"),
     adminPanel: $("adminPanel"), lockedView: $("lockedView"), editorView: $("editorView"),
@@ -113,15 +137,24 @@
     if (arc) {
       const isOngoing = arc.end === null;
       const progress = isOngoing ? 0 : Math.max(0, Math.min(100, ((chapter - arc.start + 1) / (arc.end - arc.start + 1)) * 100));
+      const arcIndex = ARCS.indexOf(arc);
+      const nextArc = ARCS[arcIndex + 1] || null;
+      const firstVolume = volumeForChapter(arc.start);
+      const lastVolume = isOngoing ? null : volumeForChapter(arc.end);
+
       elements.arcName.textContent = arc.name;
       elements.sagaName.textContent = arc.saga;
       elements.arcRange.textContent = `Ch. ${arc.start.toLocaleString()}–${isOngoing ? "Present" : arc.end.toLocaleString()}`;
+      elements.arcVolumes.textContent = `Vol. ${firstVolume}–${lastVolume === null ? "Present" : lastVolume}`;
+      elements.nextArcName.textContent = nextArc ? nextArc.name : "Not announced";
       elements.arcProgressFill.style.width = `${progress}%`;
       elements.arcProgressText.textContent = isOngoing ? "ONGOING" : `${Math.round(progress)}%`;
     } else {
       elements.arcName.textContent = "Not found";
       elements.sagaName.textContent = "Unknown";
       elements.arcRange.textContent = "No arc data";
+      elements.arcVolumes.textContent = "No volume data";
+      elements.nextArcName.textContent = "Unknown";
       elements.arcProgressFill.style.width = "0%";
       elements.arcProgressText.textContent = "—";
     }
