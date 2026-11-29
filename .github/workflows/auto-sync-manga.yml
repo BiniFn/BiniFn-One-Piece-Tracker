@@ -1,0 +1,47 @@
+name: Auto-update One Piece manga data
+
+on:
+  schedule:
+    # Check four times a day, including Sunday release windows.
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches: ["main"]
+    paths:
+      - ".github/workflows/auto-sync-manga.yml"
+      - "scripts/sync_manga_data.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: one-piece-manga-data-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.x"
+
+      - name: Fetch latest chapter and arc catalogue
+        run: python scripts/sync_manga_data.py
+
+      - name: Commit updated JSON feed
+        run: |
+          if git diff --quiet -- data/series.json; then
+            echo "The manga feed is already up to date."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/series.json
+          git commit -m "chore: sync One Piece manga data"
+          git push
