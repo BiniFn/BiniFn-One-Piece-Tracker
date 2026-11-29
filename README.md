@@ -4,7 +4,7 @@ A static One Piece reading-progress page.
 
 ## Automatic manga feed
 
-GitHub Actions checks for updates every six hours and can also be run manually from the Actions tab.
+GitHub Actions checks the official VIZ Shonen Jump listing every 15 minutes and can also be run manually from the Actions tab.
 
 - Latest chapter: read from the VIZ Shonen Jump One Piece chapter listing.
 - Arc and volume ranges: refreshed from the fan-maintained OnePiece.media manga catalogue.
