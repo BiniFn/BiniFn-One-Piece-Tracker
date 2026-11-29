@@ -74,6 +74,7 @@
   const elements = {
     chapterNumber: $("chapterNumber"), arcName: $("arcName"), sagaName: $("sagaName"),
     arcRange: $("arcRange"), arcVolumes: $("arcVolumes"), nextArcName: $("nextArcName"),
+    latestChapter: $("latestChapter"), latestChecked: $("latestChecked"),
     arcProgressFill: $("arcProgressFill"), arcProgressText: $("arcProgressText"),
     currentStatus: $("currentStatus"), lastUpdated: $("lastUpdated"), nextChapter: $("nextChapter"),
     syncState: $("syncState"), syncText: $("syncText"), openAdmin: $("openAdmin"), closeAdmin: $("closeAdmin"),
@@ -111,8 +112,10 @@
   // The saved cookie is checked with GitHub before enabling the editor.
   let ownerToken = "";
 
+  let activeArcs = ARCS;
+
   function findArc(chapter) {
-    return ARCS.find((arc) => chapter >= arc.start && (arc.end === null || chapter <= arc.end)) || null;
+    return activeArcs.find((arc) => chapter >= arc.start && (arc.end === null || chapter <= arc.end)) || null;
   }
 
   function formatUpdatedAt(value) {
@@ -137,15 +140,20 @@
     if (arc) {
       const isOngoing = arc.end === null;
       const progress = isOngoing ? 0 : Math.max(0, Math.min(100, ((chapter - arc.start + 1) / (arc.end - arc.start + 1)) * 100));
-      const arcIndex = ARCS.indexOf(arc);
-      const nextArc = ARCS[arcIndex + 1] || null;
-      const firstVolume = volumeForChapter(arc.start);
-      const lastVolume = isOngoing ? null : volumeForChapter(arc.end);
+      const arcIndex = activeArcs.indexOf(arc);
+      const nextArc = activeArcs[arcIndex + 1] || null;
+      const firstVolume = Number.isInteger(Number(arc.volumeStart)) ? Number(arc.volumeStart) : volumeForChapter(arc.start);
+      const lastVolume = Number.isInteger(Number(arc.volumeEnd))
+        ? Number(arc.volumeEnd)
+        : (isOngoing ? null : volumeForChapter(arc.end));
+      const volumeRange = lastVolume === null
+        ? `Vol. ${firstVolume}–Present`
+        : `Vol. ${firstVolume}–${lastVolume}${isOngoing ? "+" : ""}`;
 
       elements.arcName.textContent = arc.name;
       elements.sagaName.textContent = arc.saga;
       elements.arcRange.textContent = `Ch. ${arc.start.toLocaleString()}–${isOngoing ? "Present" : arc.end.toLocaleString()}`;
-      elements.arcVolumes.textContent = `Vol. ${firstVolume}–${lastVolume === null ? "Present" : lastVolume}`;
+      elements.arcVolumes.textContent = volumeRange;
       elements.nextArcName.textContent = nextArc ? nextArc.name : "Not announced";
       elements.arcProgressFill.style.width = `${progress}%`;
       elements.arcProgressText.textContent = isOngoing ? "ONGOING" : `${Math.round(progress)}%`;
@@ -189,6 +197,46 @@
       render(currentState);
       setSync("COULD NOT LOAD LATEST UPDATE", true);
       console.warn("Could not refresh the public One Piece log:", error);
+    }
+  }
+
+  async function loadSeriesData() {
+    try {
+      const response = await fetch(`${RAW_ROOT}/data/series.json?v=${Date.now()}`, { cache: "no-store" });
+      if (!response.ok) throw new Error(`Could not load the manga feed (${response.status}).`);
+      const data = await response.json();
+
+      if (!Array.isArray(data.arcs) || data.arcs.length < 25) {
+        throw new Error("The manga feed does not contain a complete arc catalogue.");
+      }
+
+      const cleanedArcs = data.arcs
+        .map((arc) => ({
+          saga: String(arc.saga || "One Piece"),
+          name: String(arc.name || ""),
+          start: Number(arc.start),
+          end: arc.end === null ? null : Number(arc.end),
+          volumeStart: Number(arc.volumeStart),
+          volumeEnd: arc.volumeEnd === null ? null : Number(arc.volumeEnd)
+        }))
+        .filter((arc) => arc.name && Number.isInteger(arc.start) && arc.start > 0 &&
+          (arc.end === null || (Number.isInteger(arc.end) && arc.end >= arc.start)));
+
+      if (cleanedArcs.length < 25) throw new Error("The manga feed contains invalid arc data.");
+
+      activeArcs = cleanedArcs;
+      const latestChapter = Number(data.latestChapter);
+      elements.latestChapter.textContent = Number.isInteger(latestChapter) && latestChapter > 0
+        ? latestChapter.toLocaleString()
+        : "—";
+      elements.latestChecked.textContent = data.updatedAt
+        ? `SYNCED ${formatUpdatedAt(data.updatedAt)} · EVERY 6 HOURS`
+        : "AUTO-CHECKED EVERY 6 HOURS";
+      render(currentState);
+    } catch (error) {
+      elements.latestChapter.textContent = "—";
+      elements.latestChecked.textContent = "MANGA FEED UNAVAILABLE";
+      console.warn("Could not load the automatic One Piece manga feed:", error);
     }
   }
 
@@ -444,5 +492,6 @@
   elements.progressForm.addEventListener("submit", saveProgress);
 
   render(currentState);
+  loadSeriesData();
   loadState().then(restoreRememberedAdminLogin);
 })();
