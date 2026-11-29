@@ -224,7 +224,43 @@
 
       if (cleanedArcs.length < 25) throw new Error("The manga feed contains invalid arc data.");
 
-      activeArcs = cleanedArcs;
+      // Keep the full bundled arc list (including smaller arcs that the source
+      // catalogue may omit), then refresh matching ranges and volume spans.
+      const mergedArcs = ARCS.map((arc) => ({ ...arc }));
+      const normalizeArcName = (name) => String(name).toLowerCase().replace(/[^a-z0-9]+/g, "");
+      const highestBundledStart = Math.max(...ARCS.map((arc) => arc.start));
+
+      for (const sourceArc of cleanedArcs) {
+        const existingArc = mergedArcs.find(
+          (arc) => normalizeArcName(arc.name) === normalizeArcName(sourceArc.name)
+        );
+
+        if (existingArc) {
+          existingArc.start = sourceArc.start;
+          existingArc.end = sourceArc.end;
+          existingArc.volumeStart = sourceArc.volumeStart;
+          existingArc.volumeEnd = sourceArc.volumeEnd;
+        } else if (sourceArc.start > highestBundledStart) {
+          const currentLastArc = mergedArcs.reduce(
+            (latest, arc) => (!latest || arc.start > latest.start ? arc : latest),
+            null
+          );
+          if (currentLastArc && currentLastArc.end === null && sourceArc.start > currentLastArc.start) {
+            currentLastArc.end = sourceArc.start - 1;
+          }
+          mergedArcs.push(sourceArc);
+        }
+      }
+
+      mergedArcs.sort((left, right) => left.start - right.start);
+      for (let index = 1; index < mergedArcs.length; index += 1) {
+        const previousArc = mergedArcs[index - 1];
+        if (previousArc.end === null || mergedArcs[index].start !== previousArc.end + 1) {
+          throw new Error("The merged arc catalogue has a gap or overlap; using the built-in arc list.");
+        }
+      }
+
+      activeArcs = mergedArcs;
       const latestChapter = Number(data.latestChapter);
       elements.latestChapter.textContent = Number.isInteger(latestChapter) && latestChapter > 0
         ? latestChapter.toLocaleString()
