@@ -316,7 +316,7 @@
     seriesLoadInProgress = true;
     if (elements.refreshMangaButton) {
       elements.refreshMangaButton.disabled = true;
-      if (options.manual) elements.refreshMangaButton.textContent = "CHECKING…";
+      if (options.manual) elements.refreshMangaButton.textContent = "REFRESHING…";
     }
 
     try {
@@ -409,7 +409,7 @@
       seriesLoadInProgress = false;
       if (elements.refreshMangaButton) {
         elements.refreshMangaButton.disabled = false;
-        elements.refreshMangaButton.textContent = "CHECK NOW";
+        elements.refreshMangaButton.textContent = "REFRESH FEED";
       }
       updateAlertButton();
     }
