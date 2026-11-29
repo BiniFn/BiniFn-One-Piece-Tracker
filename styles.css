@@ -90,9 +90,13 @@ h1 em { color: var(--gold); font-weight: 600; }
 .chapter-caption { color: var(--muted); font-size: 12px; }
 .arc-block { padding: 9px 0 0; }
 .arc-block h2 { margin: 12px 0 8px; font: 600 clamp(30px, 4.5vw, 43px)/1.1 var(--serif); letter-spacing: -.035em; color: var(--gold); }
-.arc-meta { display: flex; align-items: center; gap: 9px; color: #aab5af; font: 10px var(--mono); letter-spacing: .03em; }
+.arc-meta { display: flex; align-items: center; gap: 9px; color: #aab5af; font: 10px var(--mono); letter-spacing: .03em; flex-wrap: wrap; }
 .meta-separator { color: var(--gold-soft); }
-.arc-progress-wrap { margin-top: 33px; max-width: 320px; }
+.arc-details { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 360px; margin-top: 18px; }
+.arc-detail { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.arc-detail span { color: #85948d; font: 8px var(--mono); letter-spacing: .13em; }
+.arc-detail b { color: #e6e8df; font: 500 10px var(--mono); letter-spacing: .02em; overflow-wrap: anywhere; }
+.arc-progress-wrap { margin-top: 24px; max-width: 320px; }
 .arc-progress-track { height: 3px; background: rgba(221,224,202,.13); border-radius: 5px; overflow: hidden; }
 .arc-progress-fill { width: 0; height: 100%; background: linear-gradient(90deg, var(--gold-soft), #f0ce89); transition: width .5s ease; }
 .arc-progress-copy { display: flex; justify-content: space-between; margin-top: 9px; color: #85948d; font-size: 8px; letter-spacing: .13em; }
