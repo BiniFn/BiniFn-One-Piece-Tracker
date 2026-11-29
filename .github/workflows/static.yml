@@ -4,14 +4,15 @@ name: Deploy static content to Pages
 on:
   push:
     branches: ["main"]
-    # Chapter/status updates are fetched directly from data/state.json.
-    # They do not require a Pages rebuild.
+    # Chapter/status updates and the private feed-check timestamp do not
+    # change the site files and do not require a Pages rebuild.
     paths-ignore:
       - "data/state.json"
       - "data/series.json"
       - "README.md"
       - "scripts/**"
       - ".github/workflows/auto-sync-manga.yml"
+      - ".github/manga-feed-last-checked"
   workflow_dispatch:
 
 permissions:
