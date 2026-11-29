@@ -190,6 +190,7 @@ def get_arc_catalog(html: str) -> list[dict]:
     arcs = sorted(parser.arcs, key=lambda arc: arc["start"])
 
     # Do not replace a working catalogue with a partial scrape or malformed page.
+    print("Parsed arc ranges: " + json.dumps(arcs, ensure_ascii=False))
     if len(arcs) < 25:
         raise RuntimeError(f"Arc catalogue returned only {len(arcs)} usable arcs; keeping the previous data.")
     if arcs[0]["start"] != 1:
