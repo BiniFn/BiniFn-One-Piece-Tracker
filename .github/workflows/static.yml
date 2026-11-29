@@ -9,6 +9,9 @@ on:
     paths-ignore:
       - "data/state.json"
       - "data/series.json"
+      - "README.md"
+      - "scripts/**"
+      - ".github/workflows/auto-sync-manga.yml"
   workflow_dispatch:
 
 permissions:
