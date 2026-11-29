@@ -77,6 +77,10 @@
     latestChapter: $("latestChapter"), latestChecked: $("latestChecked"),
     arcProgressFill: $("arcProgressFill"), arcProgressText: $("arcProgressText"),
     currentStatus: $("currentStatus"), lastUpdated: $("lastUpdated"), nextChapter: $("nextChapter"),
+    chaptersBehind: $("chaptersBehind"), catchupProgressText: $("catchupProgressText"),
+    catchupProgressFill: $("catchupProgressFill"), catchupProgressTrack: $("catchupProgressTrack"),
+    latestReadLink: $("latestReadLink"), releaseBadge: $("releaseBadge"),
+    refreshMangaButton: $("refreshMangaButton"), notifyButton: $("notifyButton"),
     syncState: $("syncState"), syncText: $("syncText"), openAdmin: $("openAdmin"), closeAdmin: $("closeAdmin"),
     adminPanel: $("adminPanel"), lockedView: $("lockedView"), editorView: $("editorView"),
     githubToken: $("githubToken"), unlockButton: $("unlockButton"), unlockMessage: $("unlockMessage"),
@@ -109,6 +113,11 @@
   }
 
   let currentState = { chapter: 324, status: "Reading Water 7.", updatedAt: null };
+  let latestReleaseChapter = null;
+  let seriesLoadInProgress = false;
+  const ALERTS_ENABLED_KEY = "bini_tracker_release_alerts_enabled";
+  const LAST_ALERTED_CHAPTER_KEY = "bini_tracker_last_alerted_chapter";
+  const OFFICIAL_VIZ_LIST_URL = "https://www.viz.com/shonenjump/chapters/one-piece";
   // The saved cookie is checked with GitHub before enabling the editor.
   let ownerToken = "";
 
@@ -166,6 +175,25 @@
       elements.arcProgressFill.style.width = "0%";
       elements.arcProgressText.textContent = "—";
     }
+    if (latestReleaseChapter !== null) {
+      const difference = latestReleaseChapter - chapter;
+      const progress = latestReleaseChapter > 0
+        ? Math.max(0, Math.min(100, (chapter / latestReleaseChapter) * 100))
+        : 0;
+
+      elements.chaptersBehind.textContent = difference > 0
+        ? `${difference.toLocaleString()} chapters behind`
+        : (difference === 0 ? "You're caught up" : `${Math.abs(difference).toLocaleString()} chapters ahead`);
+      elements.catchupProgressText.textContent = `${Math.round(progress)}% of the official release read`;
+      elements.catchupProgressFill.style.width = `${progress}%`;
+      elements.catchupProgressTrack.setAttribute("aria-valuenow", String(Math.round(progress)));
+    } else {
+      elements.chaptersBehind.textContent = "—";
+      elements.catchupProgressText.textContent = "Waiting for release data…";
+      elements.catchupProgressFill.style.width = "0%";
+      elements.catchupProgressTrack.setAttribute("aria-valuenow", "0");
+    }
+
     elements.chapterInput.value = String(chapter);
     elements.statusInput.value = status === "No status yet." ? "" : status;
   }
@@ -200,7 +228,97 @@
     }
   }
 
-  async function loadSeriesData() {
+  function updateAlertButton() {
+    let enabled = false;
+    try {
+      enabled = localStorage.getItem(ALERTS_ENABLED_KEY) === "true";
+    } catch {
+      enabled = false;
+    }
+
+    if (typeof Notification === "undefined") {
+      elements.notifyButton.textContent = "ALERTS UNSUPPORTED";
+      elements.notifyButton.disabled = true;
+    } else if (Notification.permission === "denied") {
+      elements.notifyButton.textContent = "ALERTS BLOCKED";
+    } else {
+      elements.notifyButton.textContent = enabled && Notification.permission === "granted"
+        ? "ALERTS ON"
+        : "ENABLE ALERTS";
+    }
+  }
+
+  function announceNewChapter(chapter, chapterUrl) {
+    if (typeof Notification === "undefined" || Notification.permission !== "granted") return;
+
+    let enabled = false;
+    let lastAlerted = 0;
+    try {
+      enabled = localStorage.getItem(ALERTS_ENABLED_KEY) === "true";
+      lastAlerted = Number(localStorage.getItem(LAST_ALERTED_CHAPTER_KEY) || 0);
+    } catch {
+      return;
+    }
+    if (!enabled) return;
+
+    // On the first enabled visit, save the current chapter as the baseline.
+    if (!Number.isFinite(lastAlerted) || lastAlerted <= 0) {
+      try { localStorage.setItem(LAST_ALERTED_CHAPTER_KEY, String(chapter)); } catch {}
+      return;
+    }
+    if (chapter <= lastAlerted) return;
+
+    try {
+      const notice = new Notification(`One Piece Chapter ${chapter} is out`, {
+        body: "The official English chapter is listed on VIZ Shonen Jump.",
+        tag: `one-piece-chapter-${chapter}`
+      });
+      notice.onclick = () => {
+        window.open(chapterUrl || OFFICIAL_VIZ_LIST_URL, "_blank", "noopener");
+        notice.close();
+      };
+      localStorage.setItem(LAST_ALERTED_CHAPTER_KEY, String(chapter));
+    } catch (error) {
+      console.warn("Could not show the new chapter notification:", error);
+    }
+  }
+
+  async function enableReleaseAlerts() {
+    if (typeof Notification === "undefined") {
+      elements.notifyButton.textContent = "NOT SUPPORTED";
+      return;
+    }
+
+    try {
+      const permission = Notification.permission === "default"
+        ? await Notification.requestPermission()
+        : Notification.permission;
+
+      if (permission !== "granted") {
+        elements.notifyButton.textContent = permission === "denied" ? "ALLOW IN BROWSER" : "ALERTS OFF";
+        return;
+      }
+
+      localStorage.setItem(ALERTS_ENABLED_KEY, "true");
+      if (latestReleaseChapter !== null) {
+        localStorage.setItem(LAST_ALERTED_CHAPTER_KEY, String(latestReleaseChapter));
+      }
+      updateAlertButton();
+      elements.latestChecked.textContent = "Alerts enabled on this device. Keep this page open for release checks.";
+    } catch (error) {
+      console.warn("Could not enable release alerts:", error);
+      elements.latestChecked.textContent = "Your browser could not enable notifications.";
+    }
+  }
+
+  async function loadSeriesData(options = {}) {
+    if (seriesLoadInProgress) return;
+    seriesLoadInProgress = true;
+    if (elements.refreshMangaButton) {
+      elements.refreshMangaButton.disabled = true;
+      if (options.manual) elements.refreshMangaButton.textContent = "CHECKING…";
+    }
+
     try {
       const response = await fetch(`${RAW_ROOT}/data/series.json?v=${Date.now()}`, { cache: "no-store" });
       if (!response.ok) throw new Error(`Could not load the manga feed (${response.status}).`);
@@ -224,8 +342,7 @@
 
       if (cleanedArcs.length < 25) throw new Error("The manga feed contains invalid arc data.");
 
-      // Keep the full bundled arc list (including smaller arcs that the source
-      // catalogue may omit), then refresh matching ranges and volume spans.
+      // Keep every bundled arc and refresh the matching chapter/volume details from the feed.
       const mergedArcs = ARCS.map((arc) => ({ ...arc }));
       const normalizeArcName = (name) => String(name).toLowerCase().replace(/[^a-z0-9]+/g, "");
       const highestBundledStart = Math.max(...ARCS.map((arc) => arc.start));
@@ -234,7 +351,6 @@
         const existingArc = mergedArcs.find(
           (arc) => normalizeArcName(arc.name) === normalizeArcName(sourceArc.name)
         );
-
         if (existingArc) {
           existingArc.start = sourceArc.start;
           existingArc.end = sourceArc.end;
@@ -256,23 +372,46 @@
       for (let index = 1; index < mergedArcs.length; index += 1) {
         const previousArc = mergedArcs[index - 1];
         if (previousArc.end === null || mergedArcs[index].start !== previousArc.end + 1) {
-          throw new Error("The merged arc catalogue has a gap or overlap; using the built-in arc list.");
+          throw new Error("The refreshed arc data has a gap or overlap; built-in arc data is being kept.");
         }
       }
 
       activeArcs = mergedArcs;
       const latestChapter = Number(data.latestChapter);
-      elements.latestChapter.textContent = Number.isInteger(latestChapter) && latestChapter > 0
-        ? latestChapter.toLocaleString()
-        : "—";
+      if (!Number.isInteger(latestChapter) || latestChapter < 1) {
+        throw new Error("The official latest chapter number is invalid.");
+      }
+
+      latestReleaseChapter = latestChapter;
+      const chapterUrl = typeof data.latestChapterUrl === "string" &&
+        /^https:\/\/www\.viz\.com\/shonenjump\//.test(data.latestChapterUrl)
+        ? data.latestChapterUrl
+        : OFFICIAL_VIZ_LIST_URL;
+
+      elements.latestChapter.textContent = latestChapter.toLocaleString();
+      elements.latestReadLink.href = chapterUrl;
+      elements.latestReadLink.textContent = "OPEN ON VIZ ↗";
+      elements.releaseBadge.textContent = "OFFICIAL LIST";
+      elements.releaseBadge.classList.remove("stale");
       elements.latestChecked.textContent = data.updatedAt
-        ? `SYNCED ${formatUpdatedAt(data.updatedAt)} · EVERY 6 HOURS`
-        : "AUTO-CHECKED EVERY 6 HOURS";
+        ? `LAST CHECK ${formatUpdatedAt(data.updatedAt)} · CHECKED EVERY 15 MIN`
+        : "AUTO-CHECKED EVERY 15 MIN";
+
       render(currentState);
+      announceNewChapter(latestChapter, chapterUrl);
+      updateAlertButton();
     } catch (error) {
-      elements.latestChapter.textContent = "—";
-      elements.latestChecked.textContent = "MANGA FEED UNAVAILABLE";
+      elements.releaseBadge.textContent = "LAST KNOWN";
+      elements.releaseBadge.classList.add("stale");
+      elements.latestChecked.textContent = "Could not refresh. Showing the last known release.";
       console.warn("Could not load the automatic One Piece manga feed:", error);
+    } finally {
+      seriesLoadInProgress = false;
+      if (elements.refreshMangaButton) {
+        elements.refreshMangaButton.disabled = false;
+        elements.refreshMangaButton.textContent = "CHECK NOW";
+      }
+      updateAlertButton();
     }
   }
 
@@ -526,8 +665,20 @@
   elements.lockButton.addEventListener("click", lockEditor);
   elements.nextChapterButton.addEventListener("click", saveNextChapter);
   elements.progressForm.addEventListener("submit", saveProgress);
+  elements.refreshMangaButton.addEventListener("click", () => loadSeriesData({ manual: true }));
+  elements.notifyButton.addEventListener("click", enableReleaseAlerts);
 
   render(currentState);
+  updateAlertButton();
   loadSeriesData();
   loadState().then(restoreRememberedAdminLogin);
+
+  // GitHub refreshes the feed on a 15-minute schedule. While the page is open,
+  // refresh the small JSON feed every 5 minutes so viewers see new updates quickly.
+  window.setInterval(() => {
+    if (document.visibilityState === "visible") loadSeriesData();
+  }, 5 * 60 * 1000);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") loadSeriesData();
+  });
 })();
