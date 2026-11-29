@@ -190,7 +190,6 @@ def get_arc_catalog(html: str) -> list[dict]:
     arcs = sorted(parser.arcs, key=lambda arc: arc["start"])
 
     # Do not replace a working catalogue with a partial scrape or malformed page.
-    print("Parsed arc ranges: " + json.dumps(arcs, ensure_ascii=False))
     if len(arcs) < 25:
         raise RuntimeError(f"Arc catalogue returned only {len(arcs)} usable arcs; keeping the previous data.")
     if arcs[0]["start"] != 1:
@@ -200,8 +199,10 @@ def get_arc_catalog(html: str) -> list[dict]:
             raise RuntimeError("Arc catalogue contains duplicate or unordered chapter ranges.")
         if index and arcs[index - 1]["end"] is None:
             raise RuntimeError("An open-ended arc appeared before the final arc.")
-        if index and arcs[index - 1]["end"] is not None and arc["start"] != arcs[index - 1]["end"] + 1:
-            raise RuntimeError("Arc catalogue has a gap or overlap; keeping the previous data.")
+        if index and arcs[index - 1]["end"] is not None and arc["start"] <= arcs[index - 1]["end"]:
+            raise RuntimeError("Arc catalogue contains overlapping chapter ranges.")
+    # Some catalogue editions omit smaller transitional arcs (for example,
+    # Loguetown); the browser merges this feed with its complete built-in list.
     return arcs
 
 
