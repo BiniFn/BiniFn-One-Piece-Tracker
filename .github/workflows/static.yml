@@ -8,6 +8,7 @@ on:
     # They do not require a Pages rebuild.
     paths-ignore:
       - "data/state.json"
+      - "data/series.json"
   workflow_dispatch:
 
 permissions:
