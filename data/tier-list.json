@@ -10,7 +10,9 @@
       "syrup-village-22",
       "water-7-322"
     ],
-    "S": [],
+    "S": [
+      "baratie-42"
+    ],
     "A": [],
     "B": [],
     "C": [],
@@ -18,7 +20,6 @@
     "UNRANKED": [
       "romance-dawn-1",
       "orange-town-8",
-      "baratie-42",
       "loguetown-96",
       "reverse-mountain-101",
       "whisky-peak-106",
