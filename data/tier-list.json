@@ -1,13 +1,48 @@
 {
   "schemaVersion": 1,
   "tiers": {
-    "S++": [],
+    "S++": [
+      "arlong-park-69"
+    ],
     "S+": [],
     "S": [],
     "A": [],
     "B": [],
     "C": [],
     "D": [],
-    "UNRANKED": []
+    "UNRANKED": [
+      "romance-dawn-1",
+      "orange-town-8",
+      "syrup-village-22",
+      "baratie-42",
+      "loguetown-96",
+      "reverse-mountain-101",
+      "whisky-peak-106",
+      "little-garden-115",
+      "drum-island-130",
+      "arabasta-155",
+      "jaya-218",
+      "skypiea-237",
+      "long-ring-long-land-303",
+      "water-7-322",
+      "enies-lobby-375",
+      "post-enies-lobby-431",
+      "thriller-bark-442",
+      "sabaody-archipelago-490",
+      "amazon-lily-514",
+      "impel-down-525",
+      "marineford-550",
+      "post-war-581",
+      "return-to-sabaody-598",
+      "fish-man-island-603",
+      "punk-hazard-654",
+      "dressrosa-699",
+      "zou-802",
+      "whole-cake-island-825",
+      "levely-903",
+      "wano-country-909",
+      "egghead-1058",
+      "elbaph-1076"
+    ]
   }
 }
