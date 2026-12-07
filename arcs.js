@@ -1,10 +1,9 @@
 (() => {
-  const RAW_ROOT = "https://raw.githubusercontent.com/BiniFn/BiniFn-One-Piece-Tracker/main";
   const list = document.getElementById("arcList");
   const search = document.getElementById("arcSearch");
   const count = document.getElementById("arcCount");
   let arcs = [];
-  let currentChapter = 442;
+  let currentChapter = 1;
 
   function formatRange(start,end) { return end == null ? `Ch. ${start}–Latest` : `Ch. ${start}–${end}`; }
   function formatVolumes(start,end) {
@@ -42,19 +41,16 @@
       list.append(section);
     }
   }
-  search.addEventListener("input",render);
-  async function init(){
-    try{
-      const [series,state]=await Promise.all([
-        fetch(`${RAW_ROOT}/data/series.json?v=${Date.now()}`,{cache:"no-store"}),
-        fetch(`${RAW_ROOT}/data/state.json?v=${Date.now()}`,{cache:"no-store"})
-      ]);
-      if(!series.ok)throw new Error("Feed unavailable");
-      const data=await series.json();arcs=data.arcs||[];
-      if(state.ok){const p=await state.json();currentChapter=Number(p.chapter)||currentChapter;}
-      if(!arcs.length)throw new Error("No arcs");
-      render();
-    }catch(error){list.innerHTML='<div class="arc-empty">Could not load arc catalogue. Please try again later.</div>';count.textContent="CATALOGUE UNAVAILABLE";}
+  search.addEventListener("input", render);
+  function initialize(detail) {
+    arcs = detail.arcs;
+    currentChapter = detail.currentChapter;
+    render();
   }
-  init();
+  if (window.TRACKER_ARC_DATA) initialize(window.TRACKER_ARC_DATA);
+  else window.addEventListener("tracker-arcs-ready", (event) => initialize(event.detail), { once: true });
+  window.addEventListener("tracker-arcs-error", () => {
+    list.innerHTML = '<div class="arc-empty">Could not load arc catalogue. Please try again later.</div>';
+    count.textContent = "CATALOGUE UNAVAILABLE";
+  }, { once: true });
 })();

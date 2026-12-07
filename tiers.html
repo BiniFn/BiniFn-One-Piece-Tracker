@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101719">
+  <meta name="description" content="Rank One Piece story arcs in a personal tier list.">
+  <title>Tier List | One Piece Tracker</title>
+  <link rel="stylesheet" href="styles.css?v=20261207-menus">
+  <link rel="stylesheet" href="features.css?v=20261207-menus">
+  <script src="config.js?v=20261207-menus" defer></script>
+  <script src="catalog-data.js?v=20261207-menus" defer></script>
+  <script src="tier-list.js?v=20261207-menus" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div><div class="ambient ambient-two" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="One Piece Tracker home"><span class="brand-mark" aria-hidden="true"><span></span></span><span class="brand-name">ONE PIECE <b>TRACKER</b></span></a>
+    <div class="topbar-right">
+      <span class="live-indicator"><i></i> ARC RANKING</span>
+      <details class="site-menu">
+        <summary class="arc-menu-button" aria-label="Open navigation menu" title="Menu"><span></span><span></span><span></span></summary>
+        <nav class="site-menu-panel" aria-label="Main menu">
+          <a href="index.html">Tracker</a><a href="arcs.html">Arc guide</a><a href="tiers.html" aria-current="page">Tier list</a><a href="memories.html">Key memories</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+  <main class="page-shell arc-page">
+    <section class="intro arc-intro"><div class="eyebrow"><span class="eyebrow-line"></span> ARC RANKING</div><h1>Tier <em>list.</em></h1><p class="intro-copy">Rank the arcs your way.</p></section>
+    <section class="feature-section tier-section" aria-labelledby="tierHeading">
+      <div class="feature-heading">
+        <div><div class="micro-label">S++ TO D</div><h2 id="tierHeading">One Piece arcs.</h2></div>
+        <button class="mini-action-button" id="openTierAdmin" type="button">EDIT</button>
+      </div>
+      <div class="tier-board" id="tierBoard" aria-label="One Piece arc tier list"><div class="arc-loading">LOADING ARCS…</div></div>
+      <p class="visually-hidden" id="tierStatus" role="status" aria-live="polite"></p>
+    </section>
+    <section class="admin-panel" id="tierAdminPanel" hidden aria-labelledby="tierAdminHeading">
+      <div class="admin-heading-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> EDIT PAGE</div><h2 id="tierAdminHeading">Edit tier list</h2></div><button class="close-button" id="closeTierAdmin" type="button" aria-label="Close owner panel">×</button></div>
+      <div id="tierLockedView">
+        <p class="admin-description">Only Bini can change the shared tier list. Enter your GitHub key.</p>
+        <label class="field-label" for="tierGithubToken">GITHUB KEY</label>
+        <div class="token-row"><input id="tierGithubToken" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"><button class="primary-button" id="tierUnlockButton" type="button">OPEN</button></div>
+        <p class="field-hint">Your key needs <b>Contents: Read and write</b> access to this repo.</p>
+        <p class="form-message" id="tierUnlockMessage" role="status" aria-live="polite"></p>
+      </div>
+      <div id="tierEditorView" hidden>
+        <div class="owner-badge"><span>✓</span> EDITING <button id="tierLockButton" type="button">LOG OUT</button></div>
+        <p class="feature-note">Drag arcs between tiers. Use the arrow keys to reorder them.</p>
+      </div>
+      <p class="admin-footnote" id="tierAdminFootnote">Owner rankings are saved to this repository.</p>
+    </section>
+    <footer class="site-footer"><span>ONE PIECE <b>TIER LIST</b></span><span>OWNER EDITS · SHARED VIEW</span></footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,79 @@
+.feature-section{margin-top:48px;padding-top:29px;border-top:1px solid var(--line)}
+.feature-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.feature-heading h2{margin:10px 0 0;font:600 29px/1.15 var(--serif);letter-spacing:-.025em;color:var(--text)}
+.feature-note{margin:11px 0 17px;color:var(--muted);font-size:11px;line-height:1.6}
+.tier-board{display:flex;flex-direction:column;gap:7px}
+.tier-row{display:grid;grid-template-columns:72px minmax(0,1fr);min-height:72px;gap:7px}
+.tier-label{display:grid;place-items:center;border-radius:4px;background:var(--tier-color,#414944);color:var(--tier-ink,#f1f0e8);font:600 17px var(--mono);letter-spacing:.02em}
+.tier-label[data-tier="S++"]{--tier-color:#c84e3b;--tier-ink:#fff4ed}
+.tier-label[data-tier="S+"]{--tier-color:#df7548;--tier-ink:#fff4ed}
+.tier-label[data-tier="S"]{--tier-color:#e9b85e;--tier-ink:#172022}
+.tier-label[data-tier="A"]{--tier-color:#d2ad55;--tier-ink:#172022}
+.tier-label[data-tier="B"]{--tier-color:#b4a94d;--tier-ink:#172022}
+.tier-label[data-tier="C"]{--tier-color:#57977c;--tier-ink:#fff}
+.tier-label[data-tier="D"]{--tier-color:#4b83a7;--tier-ink:#fff}
+.tier-items{display:flex;align-content:flex-start;align-items:flex-start;flex-wrap:wrap;gap:7px;min-width:0;min-height:72px;padding:9px;background:rgba(24,34,36,.72);border:1px solid var(--line);border-radius:4px;transition:border-color .15s,background .15s}
+.tier-items.drop-target{border-color:var(--gold);background:rgba(233,184,94,.07)}
+.tier-item{max-width:100%;min-height:34px;padding:7px 10px;color:#e6e8df;background:rgba(131,183,172,.08);border:1px solid rgba(131,183,172,.22);border-radius:3px;font:10px var(--mono);text-align:left;overflow-wrap:anywhere;touch-action:none;user-select:none;-webkit-user-select:none}
+.tier-item:enabled{cursor:grab}
+.tier-item:enabled:hover,.tier-item:enabled:focus-visible{border-color:var(--gold-soft);background:rgba(233,184,94,.1);outline:none}
+.tier-item:active{cursor:grabbing}
+.tier-item:disabled{cursor:default;opacity:1}
+.tier-item.is-dragging{opacity:.25}
+.tier-drag-ghost{position:fixed;z-index:10000;pointer-events:none;opacity:.92;box-shadow:0 12px 30px rgba(0,0,0,.36);cursor:grabbing}
+.tier-row-unranked .tier-label{color:var(--muted);background:rgba(131,183,172,.1);font-size:9px;letter-spacing:.08em}
+.tier-row-unranked .tier-items{min-height:60px;border-style:dashed}
+.visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+
+.memories-section{margin-top:52px}
+.memory-list{display:flex;flex-direction:column;gap:24px;margin-top:18px}
+.memory-saga-heading{margin:0 0 10px;color:var(--gold-soft);font:500 9px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.memory-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.memory-card{min-width:0;padding:16px 18px;background:var(--panel-soft);border:1px solid var(--line);border-radius:5px}
+.memory-card h4{margin:0;color:var(--text);font:600 18px var(--serif)}
+.memory-card ul{display:grid;gap:6px;margin:11px 0 0;padding-left:17px;color:#b8c2bb;font-size:11px;line-height:1.55}
+.memory-card li::marker{color:var(--gold-soft)}
+.memory-admin-panel{margin-top:26px}
+.memory-add-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:15px}
+.memory-add-form{min-width:0;padding:14px;background:rgba(8,15,16,.28);border:1px solid var(--line);border-radius:4px}
+.memory-add-form .token-row{align-items:stretch}
+.memory-add-form select,.memory-add-form input{height:42px;min-width:0;padding:0 11px;color:var(--text);background:rgba(8,15,16,.62);border:1px solid rgba(221,224,202,.19);border-radius:3px;font-size:11px}
+.memory-add-form select{flex:1 1 auto}
+.memory-add-form .secondary-button{width:auto;min-width:88px;min-height:42px;margin:0;padding:0 11px;white-space:nowrap}
+.custom-arc-fields{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.custom-arc-fields .secondary-button{grid-column:1/-1;width:100%;min-width:82px}
+.memory-editor-list{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.memory-editor-card{padding:15px;background:rgba(8,15,16,.28);border:1px solid var(--line);border-radius:4px}
+.memory-editor-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(125px,.65fr) minmax(135px,.65fr);align-items:end;gap:10px}
+.memory-editor-field{min-width:0}
+.memory-editor-field .field-label{margin-bottom:6px}
+.memory-points-label{margin-top:13px}
+.memory-editor-card textarea{display:block;width:100%;min-height:74px;padding:10px 12px;resize:vertical;color:var(--text);background:rgba(8,15,16,.62);border:1px solid rgba(221,224,202,.19);border-radius:3px;outline:none;font:11px/1.55 var(--sans)}
+.memory-editor-card textarea:focus{border-color:var(--gold-soft);box-shadow:0 0 0 2px rgba(233,184,94,.09)}
+.memory-editor-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:9px}
+.memory-editor-actions .primary-button{min-height:37px}
+.memory-remove-button{color:#d8a18f;border-color:rgba(216,161,143,.22);background:transparent}
+.memory-remove-button:hover{border-color:#d8a18f;background:rgba(216,161,143,.07)}
+
+@media(max-width:650px){
+  .feature-section{margin-top:36px;padding-top:23px}
+  .feature-heading h2{font-size:26px}
+  .tier-row{grid-template-columns:49px minmax(0,1fr);min-height:62px;gap:5px}
+  .tier-label{font-size:14px}
+  .tier-items{gap:5px;min-height:62px;padding:6px}
+  .tier-item{min-height:32px;padding:6px 8px;font-size:9px}
+  .tier-row-unranked .tier-items{min-height:55px}
+  .memory-card-grid{grid-template-columns:1fr}
+  .memory-add-grid{grid-template-columns:1fr}
+  .memory-add-form{padding:11px}
+  .memory-editor-top{grid-template-columns:1fr 1fr}
+  .memory-editor-top .memory-editor-field:nth-child(3),.memory-editor-top .memory-editor-field:nth-child(4){grid-column:auto}
+}
+@media(max-width:390px){
+  .tier-row{grid-template-columns:43px minmax(0,1fr)}
+  .tier-label{font-size:12px}
+  .memory-add-form .token-row{flex-direction:column}
+  .memory-add-form .secondary-button{width:100%}
+  .custom-arc-fields{grid-template-columns:1fr}
+  .custom-arc-fields .secondary-button{grid-column:auto}
+}

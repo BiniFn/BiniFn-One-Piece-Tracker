@@ -1,0 +1,850 @@
+{
+  "schemaVersion": 1,
+  "arcs": [
+    {
+      "id": "romance-dawn-1",
+      "name": "Romance Dawn",
+      "saga": "East Blue",
+      "start": 1,
+      "memories": [
+        {
+          "chapter": 1,
+          "text": "Shanks gives Luffy the straw hat after inspiring his pirate dream."
+        },
+        {
+          "chapter": 2,
+          "text": "Luffy accidentally eats the Gum-Gum Fruit, gaining a rubber body."
+        },
+        {
+          "chapter": 5,
+          "text": "Luffy frees Zoro from Captain Morgan's base, and the two set out together."
+        },
+        {
+          "chapter": 7,
+          "text": "Luffy sails from Foosha Village and recruits Zoro."
+        }
+      ],
+      "end": 7
+    },
+    {
+      "id": "orange-town-8",
+      "name": "Orange Town",
+      "saga": "East Blue",
+      "start": 8,
+      "memories": [
+        {
+          "chapter": 8,
+          "text": "Luffy meets Nami while she is targeting Buggy's crew."
+        },
+        {
+          "chapter": 13,
+          "text": "Nami and Luffy team up against Buggy, though she still plans to steal from pirates."
+        },
+        {
+          "chapter": 16,
+          "text": "Luffy and Zoro fight Buggy's crew to help protect the people of Orange Town."
+        },
+        {
+          "chapter": 21,
+          "text": "Buggy is beaten and Orange Town is freed."
+        }
+      ],
+      "end": 21
+    },
+    {
+      "id": "syrup-village-22",
+      "name": "Syrup Village",
+      "saga": "East Blue",
+      "start": 22,
+      "memories": [
+        {
+          "chapter": 22,
+          "text": "Usopp warns Kaya's village about Captain Kuro's plan."
+        },
+        {
+          "chapter": 24,
+          "text": "Kuro reveals his plan to take Kaya's fortune and escape his pirate life."
+        },
+        {
+          "chapter": 37,
+          "text": "Usopp and the village children stand against the Black Cat Pirates' attack."
+        },
+        {
+          "chapter": 41,
+          "text": "Usopp joins, and Kaya gives the crew the Going Merry."
+        }
+      ],
+      "end": 41
+    },
+    {
+      "id": "baratie-42",
+      "name": "Baratie",
+      "saga": "East Blue",
+      "start": 42,
+      "memories": [
+        {
+          "chapter": 42,
+          "text": "Sanji's loyalty to Zeff explains why he never lets anyone go hungry."
+        },
+        {
+          "chapter": 50,
+          "text": "Don Krieg arrives at the Baratie and demands food for his starving crew."
+        },
+        {
+          "chapter": 57,
+          "text": "Sanji shares how Zeff saved him and gave up everything so they could survive."
+        },
+        {
+          "chapter": 68,
+          "text": "Zoro loses to Mihawk but vows to become the world's greatest swordsman; Sanji joins."
+        }
+      ],
+      "end": 68
+    },
+    {
+      "id": "arlong-park-69",
+      "name": "Arlong Park",
+      "saga": "East Blue",
+      "start": 69,
+      "memories": [
+        {
+          "chapter": 69,
+          "text": "Arlong has forced Nami to draw maps and buy back her village."
+        },
+        {
+          "chapter": 81,
+          "text": "Nami finally asks Luffy for help, and he gives her his straw hat."
+        },
+        {
+          "chapter": 91,
+          "text": "Nami's villagers head to Arlong Park after the Marines seize their savings."
+        },
+        {
+          "chapter": 95,
+          "text": "Luffy defeats Arlong, and Nami joins the crew for real."
+        }
+      ],
+      "end": 95
+    },
+    {
+      "id": "loguetown-96",
+      "name": "Loguetown",
+      "saga": "East Blue",
+      "start": 96,
+      "memories": [
+        {
+          "chapter": 96,
+          "text": "The crew visits the town where Gol D. Roger was executed."
+        },
+        {
+          "chapter": 97,
+          "text": "Zoro chooses two new swords after his blades are damaged."
+        },
+        {
+          "chapter": 99,
+          "text": "A sudden storm changes Luffy's fate as he faces execution in the town square."
+        },
+        {
+          "chapter": 100,
+          "text": "Luffy escapes execution and sails toward the Grand Line."
+        }
+      ],
+      "end": 100
+    },
+    {
+      "id": "reverse-mountain-101",
+      "name": "Reverse Mountain",
+      "saga": "Alabasta",
+      "start": 101,
+      "memories": [
+        {
+          "chapter": 101,
+          "text": "The crew enters the Grand Line by riding up Reverse Mountain."
+        },
+        {
+          "chapter": 102,
+          "text": "Crocus explains the Grand Line's harsh routes and the Log Pose."
+        },
+        {
+          "chapter": 104,
+          "text": "The crew discovers Laboon, a whale that has waited decades for his friends."
+        },
+        {
+          "chapter": 105,
+          "text": "They meet Laboon and promise to return after sailing around the world."
+        }
+      ],
+      "end": 105
+    },
+    {
+      "id": "whisky-peak-106",
+      "name": "Whisky Peak",
+      "saga": "Alabasta",
+      "start": 106,
+      "memories": [
+        {
+          "chapter": 106,
+          "text": "The welcoming town is a Baroque Works trap for bounty hunters."
+        },
+        {
+          "chapter": 110,
+          "text": "Zoro realizes the town's celebration is a setup and faces its bounty hunters alone."
+        },
+        {
+          "chapter": 112,
+          "text": "Zoro fights Baroque Works agents as the town's welcome turns into an ambush."
+        },
+        {
+          "chapter": 114,
+          "text": "Vivi's identity and mission to save Arabasta come to light."
+        }
+      ],
+      "end": 114
+    },
+    {
+      "id": "little-garden-115",
+      "name": "Little Garden",
+      "saga": "Alabasta",
+      "start": 115,
+      "memories": [
+        {
+          "chapter": 115,
+          "text": "Giants Dorry and Brogy have fought for a hundred years over a forgotten contest."
+        },
+        {
+          "chapter": 119,
+          "text": "Mr. 3 traps members of the crew in wax while targeting the giants."
+        },
+        {
+          "chapter": 123,
+          "text": "Nami and Vivi are caught in Mr. 3's wax trap while the giants' duel is under threat."
+        },
+        {
+          "chapter": 129,
+          "text": "The crew escapes Mr. 3's wax trap and continues helping Vivi."
+        }
+      ],
+      "end": 129
+    },
+    {
+      "id": "drum-island-130",
+      "name": "Drum Island",
+      "saga": "Alabasta",
+      "start": 130,
+      "memories": [
+        {
+          "chapter": 130,
+          "text": "Nami falls ill, forcing the crew to seek a doctor on Drum Island."
+        },
+        {
+          "chapter": 136,
+          "text": "Wapol returns to Drum Island and threatens its people again."
+        },
+        {
+          "chapter": 150,
+          "text": "Chopper shares how Dr. Hiriluk's dream shaped his wish to become a doctor."
+        },
+        {
+          "chapter": 154,
+          "text": "Chopper joins after Dr. Hiriluk's dream inspires him."
+        }
+      ],
+      "end": 154
+    },
+    {
+      "id": "arabasta-155",
+      "name": "Arabasta",
+      "saga": "Alabasta",
+      "start": 155,
+      "memories": [
+        {
+          "chapter": 155,
+          "text": "The Straw Hats race to stop the civil war and uncover Crocodile's plan."
+        },
+        {
+          "chapter": 160,
+          "text": "Ace reunites with Luffy and offers help on the journey across the desert."
+        },
+        {
+          "chapter": 208,
+          "text": "Luffy defeats Crocodile beneath the capital, ending the fight behind the civil war."
+        },
+        {
+          "chapter": 217,
+          "text": "Crocodile is defeated, the war ends, and Vivi stays to rebuild her kingdom."
+        }
+      ],
+      "end": 217
+    },
+    {
+      "id": "jaya-218",
+      "name": "Jaya",
+      "saga": "Sky Island",
+      "start": 218,
+      "memories": [
+        {
+          "chapter": 218,
+          "text": "Bellamy mocks the crew for believing in Sky Island."
+        },
+        {
+          "chapter": 222,
+          "text": "Luffy and Zoro refuse to fight Bellamy after he mocks their dream."
+        },
+        {
+          "chapter": 228,
+          "text": "Cricket explains why he kept searching for the truth about his ancestor."
+        },
+        {
+          "chapter": 236,
+          "text": "Blackbeard shares Luffy's belief in dreams, and Cricket helps them reach the sky."
+        }
+      ],
+      "end": 236
+    },
+    {
+      "id": "skypiea-237",
+      "name": "Skypiea",
+      "saga": "Sky Island",
+      "start": 237,
+      "memories": [
+        {
+          "chapter": 237,
+          "text": "The crew finds a sky island ruled by Enel."
+        },
+        {
+          "chapter": 267,
+          "text": "The crew faces Enel's ordeals while searching for the golden city."
+        },
+        {
+          "chapter": 286,
+          "text": "The search for the golden city draws the crew deeper into the fight against Enel."
+        },
+        {
+          "chapter": 302,
+          "text": "Luffy rings the golden bell, and Robin finds a Poneglyph tied to the ancient weapon Poseidon."
+        }
+      ],
+      "end": 302
+    },
+    {
+      "id": "long-ring-long-land-303",
+      "name": "Long Ring Long Land",
+      "saga": "Water 7",
+      "start": 303,
+      "memories": [
+        {
+          "chapter": 303,
+          "text": "The crew is drawn into Foxy's Davy Back Fight."
+        },
+        {
+          "chapter": 307,
+          "text": "The Davy Back Fight puts the crew's loyalty to one another on the line."
+        },
+        {
+          "chapter": 318,
+          "text": "Aokiji appears and demonstrates the gap between the crew and an Admiral."
+        },
+        {
+          "chapter": 321,
+          "text": "Aokiji shows how dangerous the Marines' top officers are."
+        }
+      ],
+      "end": 321
+    },
+    {
+      "id": "water-7-322",
+      "name": "Water 7",
+      "saga": "Water 7",
+      "start": 322,
+      "memories": [
+        {
+          "chapter": 322,
+          "text": "The shipwrights say the Going Merry can no longer be repaired; Usopp challenges Luffy over the ship."
+        },
+        {
+          "chapter": 329,
+          "text": "The Franky Family attacks the crew and steals the money meant for their new ship."
+        },
+        {
+          "chapter": 344,
+          "text": "Usopp leaves the crew after his argument with Luffy over the Going Merry."
+        },
+        {
+          "chapter": 374,
+          "text": "Robin disappears, and the crew learns that CP9 has been hiding among the shipwrights."
+        }
+      ],
+      "end": 374
+    },
+    {
+      "id": "enies-lobby-375",
+      "name": "Enies Lobby",
+      "saga": "Water 7",
+      "start": 375,
+      "memories": [
+        {
+          "chapter": 375,
+          "text": "The crew storms a World Government stronghold to rescue Robin."
+        },
+        {
+          "chapter": 398,
+          "text": "Robin finally says she wants to live and asks the crew to take her to sea."
+        },
+        {
+          "chapter": 421,
+          "text": "Luffy uses Gear Third as the battle against CP9 reaches its climax."
+        },
+        {
+          "chapter": 430,
+          "text": "Robin chooses to live, the crew defeats CP9, and the Going Merry gets a final farewell."
+        }
+      ],
+      "end": 430
+    },
+    {
+      "id": "post-enies-lobby-431",
+      "name": "Post-Enies Lobby",
+      "saga": "Water 7",
+      "start": 431,
+      "memories": [
+        {
+          "chapter": 431,
+          "text": "Franky builds the Thousand Sunny, and the crew asks him to sail with them."
+        },
+        {
+          "chapter": 436,
+          "text": "Garp arrives and reveals that he is Luffy's grandfather."
+        },
+        {
+          "chapter": 437,
+          "text": "Franky accepts the crew's invitation and becomes their shipwright."
+        },
+        {
+          "chapter": 441,
+          "text": "The crew's new bounties arrive as Ace's pursuit of Blackbeard moves toward a clash."
+        }
+      ],
+      "end": 441
+    },
+    {
+      "id": "thriller-bark-442",
+      "name": "Thriller Bark",
+      "saga": "Thriller Bark",
+      "start": 442,
+      "memories": [
+        {
+          "chapter": 442,
+          "text": "Moria steals shadows to power an island-sized ship full of zombies."
+        },
+        {
+          "chapter": 448,
+          "text": "Brook's past explains the promise he made with Laboon decades earlier."
+        },
+        {
+          "chapter": 478,
+          "text": "Luffy's shadow powers Nightmare Luffy for the fight against Oars."
+        },
+        {
+          "chapter": 489,
+          "text": "Brook joins the crew, and Zoro takes Luffy's pain to protect him."
+        }
+      ],
+      "end": 489
+    },
+    {
+      "id": "sabaody-archipelago-490",
+      "name": "Sabaody Archipelago",
+      "saga": "Summit War",
+      "start": 490,
+      "memories": [
+        {
+          "chapter": 490,
+          "text": "The crew reaches the Red Line, learns Fish-Man Island is far below, and meets mermaid Camie."
+        },
+        {
+          "chapter": 496,
+          "text": "Hachi warns the crew never to interfere with a World Noble, even if someone is hurt in front of them."
+        },
+        {
+          "chapter": 498,
+          "text": "Eleven rookie pirates with bounties over 100 million gather on Sabaody."
+        },
+        {
+          "chapter": 500,
+          "text": "The crew meets Silvers Rayleigh, revealed as Roger’s former first mate."
+        },
+        {
+          "chapter": 502,
+          "text": "At the slave auction, Charlos shoots Hachi; Luffy punches the World Noble to protect him."
+        },
+        {
+          "chapter": 503,
+          "text": "Rayleigh removes Camie’s explosive collar while the auction house erupts into chaos."
+        },
+        {
+          "chapter": 507,
+          "text": "Rayleigh says Roger’s crew learned the truth of the Void Century, but Luffy refuses to hear the One Piece answer early."
+        },
+        {
+          "chapter": 508,
+          "text": "Kizaru attacks the rookie pirates as a Kuma-like cyborg confronts the Straw Hats."
+        },
+        {
+          "chapter": 510,
+          "text": "The Straw Hats struggle to bring down the Pacifista while Kizaru continues his attack."
+        },
+        {
+          "chapter": 513,
+          "text": "Kuma scatters the Straw Hats to different islands, leaving Luffy unable to save his crew."
+        }
+      ],
+      "end": 513
+    },
+    {
+      "id": "amazon-lily-514",
+      "name": "Amazon Lily",
+      "saga": "Summit War",
+      "start": 514,
+      "memories": [
+        {
+          "chapter": 514,
+          "text": "Luffy lands alone on the Kuja island and meets Boa Hancock."
+        },
+        {
+          "chapter": 518,
+          "text": "Luffy fights the Boa sisters in the arena after his presence on the island is exposed."
+        },
+        {
+          "chapter": 521,
+          "text": "Hancock's past changes her view of Luffy, and she agrees to help him reach Ace."
+        },
+        {
+          "chapter": 524,
+          "text": "Luffy learns Ace's execution is imminent and heads for Impel Down."
+        }
+      ],
+      "end": 524
+    },
+    {
+      "id": "impel-down-525",
+      "name": "Impel Down",
+      "saga": "Summit War",
+      "start": 525,
+      "memories": [
+        {
+          "chapter": 525,
+          "text": "Luffy breaks into the underwater prison to reach Ace."
+        },
+        {
+          "chapter": 536,
+          "text": "Ivankov treats Luffy, giving him a chance to keep pushing toward Ace."
+        },
+        {
+          "chapter": 542,
+          "text": "Crocodile and Jinbe join the escape as Luffy reaches the prison's lowest level."
+        },
+        {
+          "chapter": 549,
+          "text": "Luffy and a group of former enemies escape and race toward Marineford."
+        }
+      ],
+      "end": 549
+    },
+    {
+      "id": "marineford-550",
+      "name": "Marineford",
+      "saga": "Summit War",
+      "start": 550,
+      "memories": [
+        {
+          "chapter": 550,
+          "text": "Whitebeard's forces attack Marineford to rescue Ace."
+        },
+        {
+          "chapter": 567,
+          "text": "Luffy and the escapees arrive at Marineford and push into the battle to rescue Ace."
+        },
+        {
+          "chapter": 574,
+          "text": "Luffy reaches Ace, and the brothers briefly escape their execution platform."
+        },
+        {
+          "chapter": 580,
+          "text": "Ace and Whitebeard die; Shanks ends the battle after Blackbeard steals Whitebeard's power."
+        }
+      ],
+      "end": 580
+    },
+    {
+      "id": "post-war-581",
+      "name": "Post-War",
+      "saga": "Summit War",
+      "start": 581,
+      "memories": [
+        {
+          "chapter": 581,
+          "text": "Luffy struggles with Ace's death and remembers the brothers' childhood."
+        },
+        {
+          "chapter": 589,
+          "text": "Dadan confronts Garp over the loss of Ace and the danger facing Luffy."
+        },
+        {
+          "chapter": 594,
+          "text": "Luffy's childhood with Ace and Sabo shows how the brothers became family."
+        },
+        {
+          "chapter": 597,
+          "text": "Luffy sends the crew the 3D2Y message and commits to two years of training."
+        }
+      ],
+      "end": 597
+    },
+    {
+      "id": "return-to-sabaody-598",
+      "name": "Return to Sabaody",
+      "saga": "Fish-Man Island",
+      "start": 598,
+      "memories": [
+        {
+          "chapter": 598,
+          "text": "The Straw Hats reunite after two years apart."
+        },
+        {
+          "chapter": 600,
+          "text": "The real crew exposes the impostors using their names and faces."
+        },
+        {
+          "chapter": 601,
+          "text": "The reunited crew quickly defeats a Pacifista and shows how much they have changed."
+        },
+        {
+          "chapter": 602,
+          "text": "The crew sails into the New World."
+        }
+      ],
+      "end": 602
+    },
+    {
+      "id": "fish-man-island-603",
+      "name": "Fish-Man Island",
+      "saga": "Fish-Man Island",
+      "start": 603,
+      "memories": [
+        {
+          "chapter": 603,
+          "text": "The crew reaches Fish-Man Island and confronts Hody Jones's uprising."
+        },
+        {
+          "chapter": 622,
+          "text": "The island's history reveals the legacy of Fisher Tiger and the Sun Pirates."
+        },
+        {
+          "chapter": 648,
+          "text": "Luffy defeats Hody and stops the takeover of Fish-Man Island."
+        },
+        {
+          "chapter": 653,
+          "text": "Shirahoshi is revealed as Poseidon, and Luffy challenges Big Mom to protect the island."
+        }
+      ],
+      "end": 653
+    },
+    {
+      "id": "punk-hazard-654",
+      "name": "Punk Hazard",
+      "saga": "Dressrosa",
+      "start": 654,
+      "memories": [
+        {
+          "chapter": 654,
+          "text": "Luffy and Law form an alliance and meet children harmed by Caesar's experiments."
+        },
+        {
+          "chapter": 671,
+          "text": "Law proposes an alliance with Luffy to take down one of the Four Emperors."
+        },
+        {
+          "chapter": 690,
+          "text": "Law and Smoker expose Vergo's role in Caesar's experiments."
+        },
+        {
+          "chapter": 698,
+          "text": "The alliance targets Doflamingo and the SMILE supply chain."
+        }
+      ],
+      "end": 698
+    },
+    {
+      "id": "dressrosa-699",
+      "name": "Dressrosa",
+      "saga": "Dressrosa",
+      "start": 699,
+      "memories": [
+        {
+          "chapter": 699,
+          "text": "Luffy enters the colosseum while the crew uncovers Doflamingo's control over Dressrosa."
+        },
+        {
+          "chapter": 731,
+          "text": "Sabo wins the tournament and claims Ace's Flame-Flame Fruit."
+        },
+        {
+          "chapter": 745,
+          "text": "Doflamingo traps the island in the Birdcage as the fight spreads across Dressrosa."
+        },
+        {
+          "chapter": 801,
+          "text": "Sabo claims Ace's fruit, Luffy defeats Doflamingo, and the Straw Hat Grand Fleet forms."
+        }
+      ],
+      "end": 801
+    },
+    {
+      "id": "zou-802",
+      "name": "Zou",
+      "saga": "The Four Emperors",
+      "start": 802,
+      "memories": [
+        {
+          "chapter": 802,
+          "text": "The crew finds the Mink Tribe and learns they protected Raizo."
+        },
+        {
+          "chapter": 806,
+          "text": "The Minks protect Raizo despite the danger, showing their loyalty to the Kozuki family."
+        },
+        {
+          "chapter": 816,
+          "text": "The crew learns Sanji has been taken away for an arranged marriage."
+        },
+        {
+          "chapter": 824,
+          "text": "The alliance learns about Road Poneglyphs and sets its sights on Wano."
+        }
+      ],
+      "end": 824
+    },
+    {
+      "id": "whole-cake-island-825",
+      "name": "Whole Cake Island",
+      "saga": "The Four Emperors",
+      "start": 825,
+      "memories": [
+        {
+          "chapter": 825,
+          "text": "Luffy's group enters Big Mom's territory to bring Sanji back."
+        },
+        {
+          "chapter": 862,
+          "text": "Luffy's fight with Katakuri becomes a test of endurance and future sight."
+        },
+        {
+          "chapter": 877,
+          "text": "The Sunny escapes the forest as Big Mom's pursuit puts the crew under pressure."
+        },
+        {
+          "chapter": 902,
+          "text": "Luffy defeats Katakuri, and the crew escapes Whole Cake Island."
+        }
+      ],
+      "end": 902
+    },
+    {
+      "id": "levely-903",
+      "name": "Levely",
+      "saga": "The Four Emperors",
+      "start": 903,
+      "memories": [
+        {
+          "chapter": 903,
+          "text": "Kings gather at the Levely while Vivi and Shirahoshi become central to events."
+        },
+        {
+          "chapter": 904,
+          "text": "The kings and queens gather for the Levely while Shirahoshi faces a threat from a Celestial Dragon."
+        },
+        {
+          "chapter": 905,
+          "text": "The gathered rulers debate the future of the World Government and the Warlord system."
+        },
+        {
+          "chapter": 908,
+          "text": "The meeting is overshadowed by an unexplained crisis at the highest level."
+        }
+      ],
+      "end": 908
+    },
+    {
+      "id": "wano-country-909",
+      "name": "Wano Country",
+      "saga": "The Four Emperors",
+      "start": 909,
+      "memories": [
+        {
+          "chapter": 909,
+          "text": "The alliance works to free Wano from Kaido and Orochi's rule."
+        },
+        {
+          "chapter": 924,
+          "text": "Luffy is imprisoned in Udon after confronting Kaido."
+        },
+        {
+          "chapter": 971,
+          "text": "Oden's final stand reveals the cost of his promise to open Wano."
+        },
+        {
+          "chapter": 1000,
+          "text": "Luffy reaches the rooftop to face Kaido and Big Mom with the other captains."
+        },
+        {
+          "chapter": 1049,
+          "text": "The rooftop battle turns as Luffy returns to fight Kaido once more."
+        },
+        {
+          "chapter": 1057,
+          "text": "The raid succeeds, Kaido is defeated, and Momonosuke becomes shogun."
+        }
+      ],
+      "end": 1057
+    },
+    {
+      "id": "egghead-1058",
+      "name": "Egghead",
+      "saga": "Final saga",
+      "start": 1058,
+      "memories": [
+        {
+          "chapter": 1058,
+          "text": "The crew reaches Egghead and meets Dr. Vegapunk."
+        },
+        {
+          "chapter": 1061,
+          "text": "The crew reaches Egghead, a futuristic island tied to Dr. Vegapunk."
+        },
+        {
+          "chapter": 1069,
+          "text": "Vegapunk explains that Devil Fruits reflect people's possible desires."
+        },
+        {
+          "chapter": 1075,
+          "text": "The island's crisis exposes major truths about the World Government and Kuma's past."
+        }
+      ],
+      "end": 1075
+    },
+    {
+      "id": "elbaph-1076",
+      "name": "Elbaph",
+      "saga": "Final saga",
+      "start": 1076,
+      "memories": [
+        {
+          "chapter": 1076,
+          "text": "The Straw Hats reach the land of giants, a place Usopp has dreamed of visiting."
+        }
+      ],
+      "end": null
+    }
+  ]
+}

@@ -90,7 +90,9 @@
   };
 
   const TOKEN_COOKIE_NAME = "bini_tracker_owner_token";
-  const TOKEN_COOKIE_PATH = "/BiniFn-One-Piece-Tracker/";
+  const TOKEN_COOKIE_PATH = ["localhost", "127.0.0.1", "::1"].includes(window.location.hostname)
+    ? "/"
+    : "/BiniFn-One-Piece-Tracker/";
   const TOKEN_COOKIE_MAX_AGE = 30 * 24 * 60 * 60;
 
   function readOwnerTokenCookie() {
